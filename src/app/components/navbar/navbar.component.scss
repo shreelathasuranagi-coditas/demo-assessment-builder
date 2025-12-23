@@ -1,0 +1,149 @@
+::ng-deep {
+  .app-navbar {
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    .navbar-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+
+      .navbar-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex: 1;
+
+        .logo-button {
+          opacity: 0.95;
+          transition: opacity 0.2s ease;
+
+          &:hover {
+            opacity: 1;
+          }
+        }
+
+        .logo-icon {
+          font-size: 28px;
+          width: 28px;
+          height: 28px;
+        }
+
+        .app-title {
+          margin: 0;
+          font-size: 20px;
+          font-weight: 600;
+          letter-spacing: 0.5px;
+          white-space: nowrap;
+        }
+      }
+
+      .navbar-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .user-info {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 8px 16px;
+          background-color: rgba(255, 255, 255, 0.1);
+          border-radius: 8px;
+          backdrop-filter: blur(10px);
+
+          .user-avatar {
+            font-size: 32px;
+            width: 32px;
+            height: 32px;
+            opacity: 0.9;
+          }
+
+          .user-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+
+            .user-name {
+              font-size: 14px;
+              font-weight: 500;
+            }
+
+            .user-role {
+              font-size: 12px;
+              opacity: 0.9;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+            }
+          }
+        }
+
+        .menu-trigger {
+          opacity: 0.8;
+
+          &:hover {
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+
+  .user-menu {
+    .mat-mdc-menu-item {
+      display: flex;
+      gap: 12px;
+
+      mat-icon {
+        margin: 0;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  ::ng-deep {
+    .app-navbar {
+      .navbar-container {
+        padding: 0 16px;
+
+        .navbar-left {
+          gap: 12px;
+
+          .app-title {
+            font-size: 18px;
+          }
+        }
+
+        .navbar-right {
+          gap: 4px;
+
+          .user-info {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  ::ng-deep {
+    .app-navbar {
+      .navbar-container {
+        .navbar-left {
+          .app-title {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+<div class="question-list-container">
+  <div class="list-header">
+    <h3>Questions ({{ questions.length }})</h3>
+    <button mat-icon-button (click)="addQuestion.emit()" matTooltip="Add Question">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+
+  <mat-list *ngIf="questions.length > 0" class="questions-list">
+    <mat-list-item
+      *ngFor="let question of questions; let i = index"
+      [class.selected]="selectedQuestionId === question.id"
+      class="question-item"
+      (click)="onSelectQuestion(question)"
+    >
+      <div matListItemTitle class="question-title">
+        <span class="question-number">Q{{ i + 1 }}</span>
+        <span class="question-text">{{ getPreviewText(question) }}</span>
+        <span *ngIf="question.required" class="required-indicator">*</span>
+      </div>
+      <div matListItemLine class="question-meta">
+        <mat-icon [inline]="true" class="type-icon">{{ getTypeIcon(question.type) }}</mat-icon>
+        <span class="type-label">{{ getTypeLabel(question.type) }}</span>
+        <span *ngIf="question.conditional" class="conditional-badge">Conditional</span>
+      </div>
+
+      <div matListItemMeta class="action-buttons">
+        <button
+          mat-icon-button
+          [disabled]="i === 0"
+          (click)="onMoveUp(i, $event)"
+          matTooltip="Move Up"
+        >
+          <mat-icon>arrow_upward</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          [disabled]="i === questions.length - 1"
+          (click)="onMoveDown(i, $event)"
+          matTooltip="Move Down"
+        >
+          <mat-icon>arrow_downward</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          color="warn"
+          (click)="onDeleteQuestion(question.id, $event)"
+          matTooltip="Delete"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </mat-list-item>
+  </mat-list>
+
+  <div *ngIf="questions.length === 0" class="empty-state">
+    <mat-icon>help</mat-icon>
+    <p>No questions yet. Click the + button to add one.</p>
+  </div>
+</div>

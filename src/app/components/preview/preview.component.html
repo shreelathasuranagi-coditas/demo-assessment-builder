@@ -1,0 +1,109 @@
+<mat-toolbar color="primary">
+  <h1>Assessment Preview</h1>
+  <span class="spacer"></span>
+  <button mat-icon-button matTooltip="Close Preview" (click)="onClose()">
+    <mat-icon>close</mat-icon>
+  </button>
+</mat-toolbar>
+
+<div class="preview-container">
+  <div class="preview-header">
+    <h2>{{ assessment$()?.name }}</h2>
+    <p class="description">{{ assessment$()?.description }}</p>
+
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="getProgressPercentage()"></div>
+    </div>
+    <div class="progress-text">
+      Question {{ currentQuestionIndex() + 1 }} of {{ getVisibleQuestions().length }}
+      ({{ getProgressPercentage() }}%)
+    </div>
+  </div>
+
+  <mat-card class="question-card" *ngIf="getCurrentQuestion() as question">
+    <mat-card-content>
+      <div class="question-header">
+        <h3>
+          {{ question.text }}
+          <span *ngIf="question.required" class="required-asterisk">*</span>
+        </h3>
+        <p *ngIf="question.conditional" class="conditional-note">
+          <mat-icon>info</mat-icon>
+          This question appears based on your previous answers
+        </p>
+      </div>
+
+      <!-- Single Choice -->
+      <div *ngIf="question.type === 'single_choice'" class="question-options">
+        <mat-radio-group
+          [(ngModel)]="answers[question.id]"
+          (change)="onAnswerChange()"
+          class="radio-group"
+        >
+          <mat-radio-button *ngFor="let option of question.options" [value]="option">
+            {{ option }}
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <!-- Multi Choice -->
+      <div *ngIf="question.type === 'multi_choice'" class="question-options">
+        <div
+          *ngFor="let option of question.options"
+          class="checkbox-item"
+        >
+          <mat-checkbox
+            (change)="onAnswerChange()"
+          >
+            {{ option }}
+          </mat-checkbox>
+        </div>
+      </div>
+
+      <!-- Short Text -->
+      <div *ngIf="question.type === 'short_text'" class="question-text-input">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Your answer</mat-label>
+          <input
+            matInput
+            [(ngModel)]="answers[question.id]"
+            (change)="onAnswerChange()"
+            placeholder="Enter your response"
+          >
+        </mat-form-field>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="preview-actions">
+    <button
+      mat-button
+      (click)="onBack()"
+      [disabled]="currentQuestionIndex() === 0"
+    >
+      <mat-icon>arrow_back</mat-icon>
+      Back
+    </button>
+
+    <div class="spacer"></div>
+
+    <button
+      mat-button
+      (click)="onNext()"
+      [disabled]="!canProceed() || isLastQuestion()"
+    >
+      Next
+      <mat-icon>arrow_forward</mat-icon>
+    </button>
+
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="onClose()"
+      *ngIf="isLastQuestion()"
+    >
+      <mat-icon>done</mat-icon>
+      Close Preview
+    </button>
+  </div>
+</div>

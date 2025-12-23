@@ -1,0 +1,102 @@
+<div class="dashboard-container">
+  <div class="dashboard-toolbar-section">
+    <div class="toolbar-content">
+      <div class="toolbar-left">
+        <h1 class="dashboard-title">Clinical Assessment Builder</h1>
+        <p class="dashboard-subtitle">Manage and preview your clinical assessments</p>
+      </div>
+      <div class="toolbar-right">
+        <button mat-raised-button color="accent" (click)="onCreateAssessment()" class="create-btn">
+          <mat-icon>add</mat-icon>
+          Create Assessment
+        </button>
+        <button mat-stroked-button (click)="onLogout()" class="logout-btn">
+          <mat-icon>logout</mat-icon>
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+    <mat-card class="assessments-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>assignment</mat-icon>
+          Assessments
+        </mat-card-title>
+        <mat-card-subtitle>Manage your clinical assessments</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="table-container">
+          <table mat-table [dataSource]="assessments$()" class="assessments-table">
+            <!-- Name Column -->
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>Name</th>
+              <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+            </ng-container>
+
+            <!-- Category Column -->
+            <ng-container matColumnDef="category">
+              <th mat-header-cell *matHeaderCellDef>Category</th>
+              <td mat-cell *matCellDef="let element">{{ element.category }}</td>
+            </ng-container>
+
+            <!-- Status Column -->
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Status</th>
+              <td mat-cell *matCellDef="let element">
+                <span class="status-badge" [ngClass]="'status-' + element.status.toLowerCase()">
+                  {{ element.status }}
+                </span>
+              </td>
+            </ng-container>
+
+            <!-- Last Updated Column -->
+            <ng-container matColumnDef="lastUpdated">
+              <th mat-header-cell *matHeaderCellDef>Last Updated</th>
+              <td mat-cell *matCellDef="let element">{{ formatDate(element.updatedAt) }}</td>
+            </ng-container>
+
+            <!-- Actions Column -->
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let element" class="action-buttons">
+                <button
+                  mat-icon-button
+                  matTooltip="Edit"
+                  (click)="onEditAssessment(element)"
+                >
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  matTooltip="Delete"
+                  color="warn"
+                  (click)="onDeleteAssessment(element.assessmentId)"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="assessments$().length === 0" class="empty-state">
+          <mat-icon>assignment</mat-icon>
+          <h3>No assessments yet</h3>
+          <p>Create your first assessment to get started</p>
+          <button mat-raised-button color="primary" (click)="onCreateAssessment()">
+            <mat-icon>add</mat-icon>
+            Create Assessment
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

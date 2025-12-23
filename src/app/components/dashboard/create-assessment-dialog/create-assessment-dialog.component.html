@@ -1,0 +1,29 @@
+<h2 mat-dialog-title>Create New Assessment</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Assessment Name</mat-label>
+      <input matInput formControlName="name" placeholder="e.g., Hereditary Cancer Intake">
+      <mat-error *ngIf="form.get('name')?.hasError('required')">
+        Assessment name is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="category">
+        <mat-option *ngFor="let category of categories" [value]="category">
+          {{ category }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!form.valid">
+    Create
+  </button>
+</mat-dialog-actions>

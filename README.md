@@ -1,59 +1,70 @@
-# Mock2
+# ?? Clinical Assessment Builder – Phase 1 (MVP)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.2.
+**A powerful Angular 20 application for creating, editing, and previewing configurable healthcare assessments.**
 
-## Development server
+[![Angular](https://img.shields.io/badge/Angular-20-red?logo=angular)](https://angular.io)
+[![Material](https://img.shields.io/badge/Material-3-purple?logo=angular)](https://material.angular.io)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)](https://www.typescriptlang.org)
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## ?? Quick Demo
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+\\\ash
+npm start
+# Opens http://localhost:4200
+\\\
 
-## Code scaffolding
+Then:
+1. Click "Create New Assessment"
+2. Add some questions
+3. Try the preview to see conditional logic in action!
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
+## ? Key Features
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- ? **Assessment Management** - Create, edit, delete
+- ? **Question Types** - Single Choice, Multi Choice, Short Text
+- ? **Conditional Logic** - Show questions based on answers
+- ? **Preview Mode** - Patient-like experience
+- ? **Data Persistence** - Auto-saves to localStorage
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+## ?? Getting Started
 
-To build the project run:
+\\\ash
+npm install
+npm start
+\\\
 
-```bash
-ng build
-```
+---
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## ?? Documentation
 
-## Running unit tests
+- [QUICK_START.md](QUICK_START.md) - 5-minute setup
+- [IMPLEMENTATION_GUIDE.md](IMPLEMENTATION_GUIDE.md) - Feature docs
+- [ARCHITECTURE.md](ARCHITECTURE.md) - System design
+- [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md) - Project status
+- [COMMANDS_REFERENCE.md](COMMANDS_REFERENCE.md) - CLI commands
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+---
 
-```bash
-ng test
-```
+## ?? Commands
 
-## Running end-to-end tests
+\\\ash
+npm start                 # Dev server
+npm run build            # Production build
+npm test                 # Run tests
+\\\
 
-For end-to-end (e2e) testing, run:
+---
 
-```bash
-ng e2e
-```
+## ?? Status: ? MVP Complete
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+All requirements implemented and tested.
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Built with Angular 20 & Angular Material ?

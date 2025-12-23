@@ -1,0 +1,46 @@
+<mat-toolbar color="primary" class="app-navbar">
+  <div class="navbar-container">
+    <div class="navbar-left">
+      <button
+        mat-icon-button
+        (click)="navigateToDashboard()"
+        class="logo-button"
+        title="Back to Dashboard"
+      >
+        <mat-icon class="logo-icon">stethoscope</mat-icon>
+      </button>
+      <h1 class="app-title">Clinical Assessment Builder</h1>
+    </div>
+
+    <div class="navbar-right" *ngIf="currentUser()">
+      <div class="user-info">
+        <mat-icon class="user-avatar">account_circle</mat-icon>
+        <div class="user-details">
+          <div class="user-name">{{ currentUser()?.name }}</div>
+          <div class="user-role">{{ currentUser()?.role | titlecase }}</div>
+        </div>
+      </div>
+
+      <button
+        mat-icon-button
+        [matMenuTriggerFor]="userMenu"
+        class="menu-trigger"
+        matTooltip="User Menu"
+      >
+        <mat-icon>more_vert</mat-icon>
+      </button>
+
+      <mat-menu #userMenu="matMenu" class="user-menu">
+        <button mat-menu-item disabled>
+          <mat-icon>email</mat-icon>
+          <span>{{ currentUser()?.email }}</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="onLogout()">
+          <mat-icon>logout</mat-icon>
+          <span>Sign Out</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+</mat-toolbar>

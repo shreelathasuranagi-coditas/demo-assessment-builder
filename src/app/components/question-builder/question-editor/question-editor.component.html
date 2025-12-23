@@ -1,0 +1,95 @@
+<div class="editor-container">
+  <div *ngIf="!question" class="empty-state">
+    <mat-icon>select_all</mat-icon>
+    <p>Select or create a question to edit</p>
+  </div>
+
+  <div *ngIf="question" class="editor-content">
+    <h3 class="editor-title">Question Editor</h3>
+
+    <form [formGroup]="form" class="editor-form">
+      <!-- Question Text -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Question Text *</mat-label>
+        <textarea
+          matInput
+          formControlName="text"
+          rows="3"
+          placeholder="Enter your question here"
+        ></textarea>
+        <mat-error *ngIf="form.get('text')?.hasError('required')">
+          Question text is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Question Type -->
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Question Type</mat-label>
+          <mat-select formControlName="type">
+            <mat-option *ngFor="let type of questionTypes" [value]="type">
+              {{ getTypeLabel(type) }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Required Toggle -->
+        <div class="checkbox-field">
+          <mat-checkbox formControlName="required">
+            <span matTooltip="Patient must answer this question">Required</span>
+          </mat-checkbox>
+        </div>
+      </div>
+
+      <!-- Error Messages -->
+      <div *ngIf="formErrors.length > 0" class="error-messages">
+        <div *ngFor="let error of formErrors" class="error-item">
+          <mat-icon>error</mat-icon>
+          <span>{{ error }}</span>
+        </div>
+      </div>
+
+      <!-- Options (for choice questions) -->
+      <div *ngIf="isChoiceType()" class="options-section">
+        <h4>Answer Options</h4>
+
+        <mat-list *ngIf="question.options.length > 0" class="options-list">
+          <mat-list-item *ngFor="let option of question.options; let i = index">
+            <div matListItemTitle class="option-text">{{ option }}</div>
+            <button
+              matListItemMeta
+              mat-icon-button
+              color="warn"
+              (click)="onRemoveOption(i)"
+              matTooltip="Remove"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </mat-list-item>
+        </mat-list>
+
+        <div class="add-option-field">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>New Option</mat-label>
+            <input
+              matInput
+              #optionInput
+              placeholder="Enter an option"
+              (keyup.enter)="onAddOption(optionInput.value); optionInput.value = ''"
+            >
+          </mat-form-field>
+          <button mat-icon-button (click)="onAddOption(optionInput.value); optionInput.value = ''" matTooltip="Add Option">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <div class="editor-actions">
+      <button mat-raised-button color="primary" (click)="onSave()">
+        <mat-icon>save</mat-icon>
+        Save Question
+      </button>
+    </div>
+  </div>
+</div>

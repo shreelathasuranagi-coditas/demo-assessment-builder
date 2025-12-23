@@ -1,0 +1,59 @@
+<mat-card class="rule-editor-card">
+  <mat-card-header>
+    <mat-card-title>Conditional Logic Rule</mat-card-title>
+    <mat-card-subtitle>Show this question only when specific conditions are met</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="form" class="rule-form">
+      <div class="rule-description">
+        <p>Show this question IF</p>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Previous Question</mat-label>
+        <mat-select formControlName="questionId" (selectionChange)="onQuestionChange()">
+          <mat-option value="">-- Select Question --</mat-option>
+          <mat-option *ngFor="let q of getAvailableQuestionsForRule()" [value]="q.id">
+            {{ q.text }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="operator">
+        <span>equals</span>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Answer Value</mat-label>
+        <mat-select formControlName="value">
+          <mat-option value="">-- Select Option --</mat-option>
+          <mat-option *ngFor="let option of availableOptions" [value]="option">
+            {{ option }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="rule-preview" *ngIf="form.valid">
+        <mat-icon>check_circle</mat-icon>
+        <span>Rule is configured correctly</span>
+      </div>
+    </form>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button
+      mat-button
+      color="warn"
+      (click)="onRemoveRule()"
+      *ngIf="question?.conditional"
+    >
+      Remove Rule
+    </button>
+    <span class="spacer"></span>
+    <button mat-raised-button color="primary" (click)="onSave()" [disabled]="!form.valid">
+      Save Rule
+    </button>
+  </mat-card-actions>
+</mat-card>

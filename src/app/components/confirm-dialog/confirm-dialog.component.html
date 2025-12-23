@@ -1,0 +1,31 @@
+<div class="confirm-dialog">
+  <div class="dialog-header" [class.dangerous]="data.isDangerous">
+    <mat-icon class="header-icon" [class.danger-icon]="data.isDangerous">
+      {{ data.icon }}
+    </mat-icon>
+    <h2 mat-dialog-title>{{ data.title }}</h2>
+  </div>
+
+  <mat-dialog-content>
+    <p class="dialog-message">{{ data.message }}</p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button
+      mat-stroked-button
+      (click)="onCancel()"
+      cdkFocusInitial
+      class="cancel-button"
+    >
+      {{ data.cancelText }}
+    </button>
+    <button
+      mat-raised-button
+      (click)="onConfirm()"
+      [color]="data.isDangerous ? 'warn' : 'primary'"
+      class="confirm-button"
+    >
+      {{ data.confirmText }}
+    </button>
+  </mat-dialog-actions>
+</div>

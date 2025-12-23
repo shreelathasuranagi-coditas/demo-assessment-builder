@@ -1,0 +1,115 @@
+<div class="login-container">
+  <div class="login-background"></div>
+
+  <div class="login-card-wrapper">
+    <mat-card class="login-card">
+      <mat-card-header>
+        <div class="logo-section">
+          <mat-icon class="logo-icon">stethoscope</mat-icon>
+          <h1>Clinical Assessment Builder</h1>
+          <p class="subtitle">Professional Healthcare Assessments</p>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <!-- Email Field -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email" required />
+            <mat-error>
+              {{ loginForm.get('email')?.hasError('required')
+                ? 'Email is required'
+                : 'Invalid email format' }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Password Field -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Password</mat-label>
+            <input
+              matInput
+              formControlName="password"
+              [type]="hidePassword() ? 'password' : 'text'"
+              required
+            />
+            <button
+              mat-icon-button
+              matSuffix
+              (click)="togglePasswordVisibility()"
+              type="button"
+              class="visibility-toggle"
+            >
+              <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error>Password is required</mat-error>
+          </mat-form-field>
+
+          <!-- Role Selection -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Role</mat-label>
+            <mat-select formControlName="role">
+              <mat-option value="clinician">Clinician</mat-option>
+              <mat-option value="admin">Administrator</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- Error Message -->
+          <div class="error-message" *ngIf="errorMessage()">
+            <mat-icon>error</mat-icon>
+            <span>{{ errorMessage() }}</span>
+          </div>
+
+          <!-- Login Button -->
+          <button
+            mat-raised-button
+            color="primary"
+            class="login-button"
+            [disabled]="!loginForm.valid || isLoading()"
+            type="submit"
+          >
+            <span *ngIf="!isLoading()">Sign In</span>
+            <mat-spinner
+              *ngIf="isLoading()"
+              diameter="20"
+              class="button-spinner"
+            ></mat-spinner>
+          </button>
+        </form>
+
+        <!-- Demo Buttons -->
+        <div class="demo-section">
+          <p class="demo-label">Quick Demo Access</p>
+          <div class="demo-buttons">
+            <button
+              mat-stroked-button
+              (click)="demoLogin('clinician')"
+              [disabled]="isLoading()"
+            >
+              <mat-icon>person</mat-icon>
+              Clinician
+            </button>
+            <button
+              mat-stroked-button
+              (click)="demoLogin('admin')"
+              [disabled]="isLoading()"
+            >
+              <mat-icon>admin_panel_settings</mat-icon>
+              Admin
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-footer>
+        <div class="footer-info">
+          <p>
+            <strong>Demo Credentials:</strong><br />
+            Clinician: demo@clinical.com / demo123<br />
+            Admin: admin@clinical.com / demo123
+          </p>
+        </div>
+      </mat-card-footer>
+    </mat-card>
+  </div>
+</div>
